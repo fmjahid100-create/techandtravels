@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://fmjahid100-create.github.io/techandtravels/sitemap.xml
