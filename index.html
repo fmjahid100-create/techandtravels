@@ -257,7 +257,7 @@ footer ul{list-style:none;padding:0;margin:0}
 .bottom-nav .inner{display:grid;grid-template-columns:repeat(5,1fr)}
 .bottom-nav a,.bottom-nav button{background:none;border:none;text-decoration:none;text-align:center;padding:8px 2px 7px;font-size:.74rem;font-weight:600;color:var(--muted);min-height:56px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}
 .bottom-nav .ic{font-size:1.2rem}
-@media(max-width:860px){.bottom-nav{display:block}body{padding-bottom:calc(66px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}}
+@media(max-width:860px){.bottom-nav{display:block}body{padding-bottom:calc(66px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}html{scroll-padding-bottom:calc(150px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}.cta-row .btn{scroll-margin-bottom:calc(150px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}}
 
 /* modal / drawer */
 .overlay{position:fixed;inset:0;background:rgba(4,8,24,.62);z-index:90;display:none;align-items:flex-end;justify-content:center}
@@ -484,11 +484,24 @@ nav.main a:hover::after,nav.main a.active::after{transform:scaleX(1)}
 .hero-grid{position:relative;z-index:1}
 .hero h1{font-size:clamp(2.15rem,5.6vw,3.75rem)}
 .eyebrow{backdrop-filter:blur(8px)}
-a.eyebrow{text-decoration:none;color:inherit;cursor:pointer;min-height:40px;transition:background .25s ease,border-color .25s ease,transform .25s cubic-bezier(.22,1,.36,1)}
+a.eyebrow{text-decoration:none;color:inherit;cursor:pointer;align-items:center;gap:7px;max-width:100%;padding:6px 14px;line-height:1.35;transition:background .25s ease,border-color .25s ease,transform .25s cubic-bezier(.22,1,.36,1)}
 a.eyebrow:hover{background:rgba(255,184,0,.16);border-color:rgba(255,184,0,.55);transform:translateY(-1px)}
 a.eyebrow:active{transform:scale(.98)}
+a.eyebrow .pin,a.eyebrow .go{flex:none;line-height:1}
 a.eyebrow .go{color:var(--accent);font-weight:800}
-@media(max-width:560px){a.eyebrow{flex-wrap:wrap;border-radius:20px;line-height:1.45}}
+a.eyebrow .addr-text{min-width:0}
+@media(max-width:560px){
+  .hero-grid{padding-top:24px}
+  .hero-brand{margin-top:10px}
+  .hero h1{font-size:1.78rem;margin:10px 0 10px}
+  .hero p.lead{font-size:1rem;line-height:1.55;margin-bottom:16px}
+  .hero .cta-row{gap:10px}
+  .hero .cta-row .btn{padding:11px 20px;min-height:46px}
+  a.eyebrow{border-radius:18px;padding:7px 14px 7px 12px;font-size:.86rem;line-height:1.38}
+  a.eyebrow .addr-text{display:block}
+  a.eyebrow .addr-l1,a.eyebrow .addr-l2{display:block}
+  a.eyebrow .addr-sep{display:none}
+}
 .open-pill{display:inline-flex;align-items:center;gap:7px;margin-left:8px;padding:6px 14px;border-radius:999px;font-size:.88rem;font-weight:700;
   background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.2);backdrop-filter:blur(8px);vertical-align:middle}
 .open-pill .dot{width:9px;height:9px;border-radius:50%;background:#22c55e;box-shadow:0 0 0 0 rgba(34,197,94,.55);animation:pulseDot 1.8s ease-out infinite}
@@ -810,7 +823,7 @@ nav.main a[href="#fun"]{color:#b45309}
   <div class="hero">
     <div class="wrap hero-grid">
       <div>
-        <a class="eyebrow" href="https://maps.app.goo.gl/P652AEvGjXUnd3MbA" target="_blank" rel="noopener" aria-label="Google Maps-এ দোকানের exact location খুলুন — দোকান নং-৬১৫, লিফট-০৫, এভিয়েশন মার্ট, হাজীক্যাম্প, আশকোনা, ঢাকা" title="Google Maps-এ exact location দেখুন">📍 দোকান নং-৬১৫, লিফট-০৫ · এভিয়েশন মার্ট, হাজীক্যাম্প · আশকোনা, ঢাকা <span class="go" aria-hidden="true">↗</span></a><span class="open-pill" id="openStatus"><span class="dot"></span><span id="openStatusText">প্রতিদিন বিকাল ৪টা – রাত ১১টা</span></span>
+        <a class="eyebrow" href="https://maps.app.goo.gl/P652AEvGjXUnd3MbA" target="_blank" rel="noopener" aria-label="Google Maps-এ দোকানের exact location খুলুন — দোকান নং-৬১৫, লিফট-০৫, এভিয়েশন মার্ট, হাজীক্যাম্প, আশকোনা, ঢাকা" title="Google Maps-এ exact location দেখুন"><span class="pin" aria-hidden="true">📍</span><span class="addr-text"><span class="addr-l1">দোকান নং-৬১৫, লিফট-০৫ · এভিয়েশন মার্ট,</span><span class="addr-sep"> </span><span class="addr-l2">হাজীক্যাম্প · আশকোনা, ঢাকা</span></span><span class="go" aria-hidden="true">↗</span></a><span class="open-pill" id="openStatus"><span class="dot"></span><span id="openStatusText">প্রতিদিন বিকাল ৪টা – রাত ১১টা</span></span>
         <p class="hero-brand">Tech <span class="amp">&amp;</span> Travels<small>টেক এন্ড ট্রাভেলস — কিস্তিতে স্মার্টফোনের বিশ্বস্ত দোকান</small></p>
         <h1>পছন্দের স্মার্টফোন এখন<br><span class="hl">মাত্র ৳৪,০০০ ডাউন পেমেন্টে</span> কিস্তিতে</h1>
         <p class="lead">Samsung, Xiaomi, Honor, TECNO, Infinix, itel, realme, OPPO, vivo ও Nubia — ১১৯টি মডেলের ১৭৭টি variant এক ছাদের নিচে, মার্কেট প্রাইসসহ। কার্ড ছাড়াই সহজ কিস্তি, ৩ থেকে ১২ মাস পর্যন্ত। কিস্তির জন্য শুধু আপনার ও একজন গ্যারান্টরের ভোটার আইডি, আর বিকাশ/নগদ অথবা ব্যাংক স্টেটমেন্ট হলেই হবে।</p>
