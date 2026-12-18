@@ -174,6 +174,9 @@ section{padding:52px 0 8px}
 .card .price{font-family:Sora;font-weight:800;font-size:1.18rem;margin-top:4px}
 .card .price small{font-family:"Hind Siliguri";font-weight:600;color:var(--muted);font-size:.74rem}
 .card .emi-line{color:var(--good);font-weight:600;font-size:.88rem}
+.downpay-highlight{margin:8px 0;padding:10px 12px;border:2px solid #f59e0b;border-radius:12px;background:linear-gradient(135deg,#fff7d6,#ffe9a8);color:#7c2d12;font-weight:800;font-size:.95rem;line-height:1.45;box-shadow:0 4px 14px rgba(245,158,11,.25)}
+.downpay-highlight b{font-size:1.12rem;color:#b91c1c;white-space:nowrap}
+.variant-pill .downpay{display:block;margin-top:3px;font-weight:800;color:#b91c1c}
 .card .stock{font-size:.82rem;font-weight:600}
 .stock.in{color:var(--good)}.stock.out{color:var(--bad)}.stock.pre{color:#c98a00}
 .card-actions{display:flex;gap:8px;margin-top:auto;padding-top:10px}
@@ -1609,6 +1612,9 @@ function $(id){return document.getElementById(id)}
 function fmt(n){return "৳" + Math.round(n).toLocaleString("en-IN")}
 function esc(s){return String(s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
 function byId(id){return products.find(function(p){return p.id===id||p.variantsData.some(function(v){return v.id===id})})}
+var DOWN_PAYMENTS={"vivo|y21d|6/128":6788,"itel|a100c|4/64":3643,"tecno|spark go 3|4/64":4525,"honor|x6c|6/128":5013};
+function downPayFor(p,v){return DOWN_PAYMENTS[(p.brand+"|"+p.name+"|"+v.ram+"/"+v.storage).toLowerCase()]||0}
+function downPayHTML(p){var hits=p.variantsData.filter(function(v){return downPayFor(p,v)});if(!hits.length)return "";return '<div class="downpay-highlight">💰 ডাউন পেমেন্ট (৬ মাসের কিস্তিতে): '+hits.map(function(v){return esc(v.short)+' — <b>'+fmt(downPayFor(p,v))+'</b>'}).join(" · ")+'</div>'}
 function stockLabel(p){
   if(p.stock==="pre")return '<span class="stock pre">● শীঘ্রই আসছে</span>';
   if(p.stock==="out")return '<span class="stock out">● স্টক শেষ</span>';
@@ -1633,6 +1639,7 @@ function cardHTML(p){
     + '<h3>'+esc(p.brand)+" "+esc(p.name)+'</h3>'
     +  '<div class="specs"><b>'+p.variantsData.map(function(v){return v.short}).join(" · ")+'</b>'+(p.variantsData.length>1?' <span class="var-count">'+p.variantsData.length+'টি variant</span>':"")+'<br>'+esc(p.display)+' · '+esc(p.camera)+'</div>'
     + '<div class="price">'+priceRange(p)+' <small>মার্কেট প্রাইস</small></div>'
+    + downPayHTML(p)
     + '<div class="emi-line">কিস্তি: ৳৪,০০০ ডাউন পেমেন্টে মাসে '+fmt(monthlyDemo(p))+' থেকে*</div>'
     + stockLabel(p)
     + '<div class="card-actions"><button class="btn btn-primary" data-detail="'+p.id+'">বিস্তারিত</button>'
@@ -1813,6 +1820,7 @@ function openDetail(id){
     + colors.map(function(c,i){return '<button class="color-chip2'+(i===0?" on":"")+'" data-color="'+i+'" data-color-name="'+esc(c)+'"><span class="dot" style="background:'+colorHex(c)+'"></span>'+esc(c)+'</button>'}).join("")
     + '</div></div>'
     + '<div style="margin-top:22px"><div class="big-price"><span id="detailPrice">'+fmt(p.price)+'</span> <span class="demo-tag">মার্কেট প্রাইস</span></div>'
+    + downPayHTML(p)
     + '<p class="emi-line" id="detailEmi" style="color:var(--good);font-weight:700;margin:4px 0">কিস্তি: ৳৪,০০০ ডাউন পেমেন্টে ৬ মাসে মাসিক '+fmt(monthlyDemo(p))+' থেকে* (আনুমানিক হিসাব)</p>'
     + '<p style="margin:4px 0 6px">'+stockLabel(p)+'</p>'
     + '<div class="spec-highlights">'
@@ -1823,7 +1831,7 @@ function openDetail(id){
     + '</div>'
     + '<h3 class="detail-sec-title">RAM / ROM variant</h3>'
     + '<div class="note" style="margin-bottom:8px">variant অনুযায়ী দাম আলাদা, বাকি specification একই</div><div class="variant-row">'
-    + p.variantsData.map(function(v,i){return '<button class="variant-pill'+(i===0?" on":"")+'" data-variant="'+i+'">'+v.ram+'GB RAM + '+v.storage+'GB ROM<small>'+fmt(v.price)+'</small></button>'}).join("")
+    + p.variantsData.map(function(v,i){var dp=downPayFor(p,v);return '<button class="variant-pill'+(i===0?" on":"")+'" data-variant="'+i+'">'+v.ram+'GB RAM + '+v.storage+'GB ROM<small>'+fmt(v.price)+'</small>'+(dp?'<span class="downpay">ডাউন পেমেন্ট (৬ মাসের কিস্তিতে): '+fmt(dp)+'</span>':"")+'</button>'}).join("")
     + '</div>'
     + '<h3 class="detail-sec-title">Full Specification</h3>'
     + specHTML
@@ -1876,7 +1884,7 @@ function openDetail(id){
       btn.classList.add("on");
       var v=p.variantsData[+btn.getAttribute("data-variant")];
       $("detailPrice").textContent=fmt(v.price);
-      $("detailEmi").textContent="কিস্তি: ৳৪,০০০ ডাউন পেমেন্টে ৬ মাসে মাসিক "+fmt(Math.ceil(Math.max(0,v.price-4000)/6))+" থেকে* (আনুমানিক হিসাব)";
+      var dpv=downPayFor(p,v); $("detailEmi").textContent=dpv?("ডাউন পেমেন্ট (৬ মাসের কিস্তিতে): "+fmt(dpv)) : ("কিস্তি: ৳৪,০০০ ডাউন পেমেন্টে ৬ মাসে মাসিক "+fmt(Math.ceil(Math.max(0,v.price-4000)/6))+" থেকে* (আনুমানিক হিসাব)");
       refreshWa();
       toast("Variant: "+v.label+" — "+fmt(v.price));
     };
